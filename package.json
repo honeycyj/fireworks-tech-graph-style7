@@ -1,0 +1,45 @@
+{
+  "name": "fireworks-tech-graph-style7",
+  "version": "1.0.4",
+  "description": "Codex skill for converting screenshots into customized style 7 technical diagrams with SVG and 2x PNG output.",
+  "main": "SKILL.md",
+  "keywords": [
+    "claude-code",
+    "skill",
+    "diagram",
+    "svg",
+    "architecture",
+    "flowchart",
+    "uml",
+    "sequence-diagram",
+    "er-diagram",
+    "visualization"
+  ],
+  "author": "honeycyj",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/honeycyj/fireworks-tech-graph-style7.git"
+  },
+  "bugs": {
+    "url": "https://github.com/honeycyj/fireworks-tech-graph-style7/issues"
+  },
+  "homepage": "https://github.com/honeycyj/fireworks-tech-graph-style7#readme",
+  "files": [
+    "SKILL.md",
+    "README.md",
+    "README.zh.md",
+    "LICENSE",
+    "references/",
+    "scripts/",
+    "fixtures/",
+    "templates/",
+    "assets/"
+  ],
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}
