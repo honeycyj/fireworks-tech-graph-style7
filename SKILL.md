@@ -1,17 +1,18 @@
 ---
-name: fireworks-tech-graph
+name: lab-tech-diagram-tool
 description: >-
-  Use when the user wants to create any technical diagram - architecture, data
-  flow, flowchart, sequence, agent/memory, or concept map - and export as
-  SVG+PNG. Trigger on: "画图" "帮我画" "生成图" "做个图" "架构图" "流程图"
-  "可视化一下" "出图" "generate diagram" "draw diagram" "visualize" or any
-  system/flow description the user wants illustrated. In this local install,
-  default to the customized style 7 template, no title, SVG plus 2x PNG output.
+  实验室技术图表工具。Use when the user wants to create technical diagrams
+  from screenshots, sketches, or descriptions, including architecture, data
+  flow, flowchart, signal chain, state machine, sequence, module relation,
+  or concept maps, and export SVG plus 2x PNG. Trigger on: "画图" "帮我画"
+  "生成图" "做个图" "架构图" "流程图" "可视化一下" "出图" "根据这张图生成"
+  "generate diagram" "draw diagram" "visualize". Default to the customized
+  style 7 template, no title, SVG plus 2x PNG output.
 ---
 
-# Fireworks Tech Graph
+# 实验室技术图表工具
 
-Generate production-quality SVG technical diagrams and export 2x PNGs.
+Generate lab-standard SVG technical diagrams and export 2x PNGs.
 
 ## Local Default Workflow
 
@@ -35,29 +36,27 @@ generated-diagrams/<short-description>-style7-2x.png
 After writing the SVG, validate and export with:
 
 ```bash
-bash /Users/honeycyj/.codex/skills/fireworks-tech-graph/scripts/export-style7-2x.sh <diagram.svg>
+bash /Users/honeycyj/.codex/skills/lab-tech-diagram-tool/scripts/export-style7-2x.sh <diagram.svg>
 ```
 
 ## Install Source
 
-Install this skill from GitHub:
+Install this skill from GitHub after the repository is renamed:
 
 ```bash
-npx skills add yizhiyanhua-ai/fireworks-tech-graph
+npx skills add honeycyj/lab-tech-diagram-tool
 ```
 
-Public package page:
+If the repository still uses the old name, install with:
 
-```text
-https://www.npmjs.com/package/@yizhiyanhua-ai/fireworks-tech-graph
+```bash
+npx skills add honeycyj/fireworks-tech-graph-style7
 ```
-
-Do not pass `@yizhiyanhua-ai/fireworks-tech-graph` directly to `skills add`, because the CLI expects a GitHub or local repository source.
 
 Update command:
 
 ```bash
-npx skills add yizhiyanhua-ai/fireworks-tech-graph --force -g -y
+npx skills add honeycyj/lab-tech-diagram-tool --force -g -y
 ```
 
 ## Helper Scripts (Recommended)
@@ -126,7 +125,7 @@ python3 ./scripts/generate-from-template.py architecture ./output/arch.svg '{"ti
 5. **Map nodes to shapes** — use Shape Vocabulary below
 6. **Check icon needs** — load `references/icons.md` for known products
 7. **Write SVG** with adaptive strategy (see SVG Generation Strategy below)
-8. **Validate and export**: Run `bash /Users/honeycyj/.codex/skills/fireworks-tech-graph/scripts/export-style7-2x.sh file.svg`
+8. **Validate and export**: Run `bash /Users/honeycyj/.codex/skills/lab-tech-diagram-tool/scripts/export-style7-2x.sh file.svg`
 9. **Confirm outputs**: report the generated SVG and 2x PNG paths
 10. **Report** the generated file paths
 
@@ -331,13 +330,13 @@ Always assign arrow meaning, not just color:
 
 | Flow Type | Color | Stroke | Dash | Meaning |
 |-----------|-------|--------|------|---------|
-| Primary data flow | blue `#2563eb` | 2px solid | none | Main request/response path |
-| Control / trigger | orange `#ea580c` | 1.5px solid | none | One system triggering another |
-| Memory read | green `#059669` | 1.5px solid | none | Retrieval from store |
-| Memory write | green `#059669` | 1.5px | `5,3` | Write/store operation |
-| Async / event | gray `#6b7280` | 1.5px | `4,2` | Non-blocking, event-driven |
-| Embedding / transform | purple `#7c3aed` | 1px solid | none | Data transformation |
-| Feedback / loop | purple `#7c3aed` | 1.5px curved | none | Iterative reasoning loop |
+| Primary data flow | violet `#9146FF` | 2px solid | none | Main request/response path |
+| Control / trigger | gray `#71717a` | 1.5px solid | none | One system triggering another |
+| Data read | violet `#9146FF` | 1.5px solid | none | Retrieval from store |
+| Data write | violet `#9146FF` | 1.5px | `5,3` | Write/store operation |
+| Async / event | gray `#71717a` | 1.5px | `4,2` | Non-blocking, event-driven |
+| Transform | violet `#9146FF` | 1.5px solid | none | Data transformation |
+| Feedback / loop | gray `#71717a` | 1.5px curved | none | Iterative reasoning loop |
 
 Always include a **legend** when 2+ arrow types are used.
 
@@ -437,21 +436,17 @@ rsvg-convert file.svg -o /tmp/test.png 2>&1 && echo "✓ Valid" && rm /tmp/test.
 
 - **Default**: `./[derived-name].svg` and `./[derived-name]-2x.png` in current directory
 - **Custom**: user specifies path with `--output /path/` or `输出到 /path/`
-- **PNG export**: `bash /Users/honeycyj/.codex/skills/fireworks-tech-graph/scripts/export-style7-2x.sh file.svg` (3840px width)
+- **PNG export**: `bash /Users/honeycyj/.codex/skills/lab-tech-diagram-tool/scripts/export-style7-2x.sh file.svg` (3840px width)
 
 ## Styles
 
+This lab fork defaults to one visual system only:
+
 | # | Name | Background | Best For |
 |---|------|-----------|----------|
-| 1 | **Flat Icon** (default) | White | Blogs, docs, presentations |
-| 2 | **Dark Terminal** | `#0f0f1a` | GitHub, dev articles |
-| 3 | **Blueprint** | `#0a1628` | Architecture docs |
-| 4 | **Notion Clean** | White, minimal | Notionnce |
-| 5 | **Glassmorphism** | Dark gradient | Product sites, keynotes |
-| 6 | **Claude Official** | Warm cream `#f8f6f3` | Anthropic-style diagrams |
-| 7 | **OpenAI Official** | Soft neutral `#F5F5F7` | Minimal diagrams with violet accents and no title |
+| 7 | **实验室 Style7** | Soft neutral `#F5F5F7` | Minimal diagrams with violet `#9146FF` accents and no title |
 
-Load `references/style-N.md` for exact color tokens and SVG patterns.
+Load `references/style-7-openai.md` for exact color tokens and SVG patterns.
 
 ## Style Selection
 

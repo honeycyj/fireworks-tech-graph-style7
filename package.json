@@ -1,7 +1,7 @@
 {
-  "name": "fireworks-tech-graph-style7",
+  "name": "lab-tech-diagram-tool",
   "version": "1.0.4",
-  "description": "Codex skill for converting screenshots into customized style 7 technical diagrams with SVG and 2x PNG output.",
+  "description": "实验室技术图表工具：把截图、草图和描述转换成统一 style7 的 SVG 与 2x PNG 技术图表。",
   "main": "SKILL.md",
   "keywords": [
     "claude-code",
@@ -13,18 +13,20 @@
     "uml",
     "sequence-diagram",
     "er-diagram",
-    "visualization"
+    "visualization",
+    "lab-tool",
+    "style7"
   ],
   "author": "honeycyj",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/honeycyj/fireworks-tech-graph-style7.git"
+    "url": "git+https://github.com/honeycyj/lab-tech-diagram-tool.git"
   },
   "bugs": {
-    "url": "https://github.com/honeycyj/fireworks-tech-graph-style7/issues"
+    "url": "https://github.com/honeycyj/lab-tech-diagram-tool/issues"
   },
-  "homepage": "https://github.com/honeycyj/fireworks-tech-graph-style7#readme",
+  "homepage": "https://github.com/honeycyj/lab-tech-diagram-tool#readme",
   "files": [
     "SKILL.md",
     "README.md",

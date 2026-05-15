@@ -13,6 +13,7 @@ __pycache__/
 # Test outputs
 test-output/
 *.png
+!assets/icon-512.png
 
 # Backup files
 *.backup
